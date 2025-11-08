@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    
+    .operation{
+        font-size: 20px;
+        color: red;
+    }
+    .program{
+        font-size: 18px;
+        color: blue;
+    }
+    nav {
+      width: 220px;
+      background-color: #1e90ff;
+      color: white;
+      padding: 20px;
+      box-sizing: border-box;
+      float: right;
+      top: 0;
+      left: 0;
+      height: 100%;
+      border-top-right-radius: 20px;
+      border-bottom-right-radius: 20px;
+    }
+    .image1{
+        position: fixed;
+        top:50;
+        right:0;
+        width:260px;
+        height:100px;
+    }
+
+
+    .image2{
+        position: fixed;
+        top:200;
+        right:0;
+        width:260px;
+        height:100px;
+    }
+
+
+    div{
+        
+        background-color: aliceblue;
+
+        width: 1000px;
+
+        height: 900px;
+
+        overflow: auto;
+
+        width: fit-content;      
+        
+        margin: 0 auto;
+
+        border-radius: 20px;
+
+
+    }
+
+    nav {
+      width: 220px;
+      background-color: #1e90ff;
+      color: white;
+      padding: 20px;
+      box-sizing: border-box;
+      position: fixed;
+      float: right;
+      top: 0;
+      left: 0;
+      height: 100%;
+      border-top-right-radius: 20px;
+      border-bottom-right-radius: 20px;
+    }
+    nav h2 {
+      font-size: 20px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    nav a {
+      display: block;
+      color: white;
+      text-decoration: none;
+      font-size: 18px;
+      margin: 10px 0;
+      padding: 8px;
+      border-radius: 8px;
+      transition: background-color 0.3s;
+    }
+
+    nav a:hover {
+      background-color: #4682b4;
+    }
+
+
+    pre{
+        align-items: center;
+
+        margin-left: 200PX;
+    }
+
+</style>
+<body>
+
+    <nav>
+    <h2></h2>
+    <a href="#Top">Top</a>
+    <a href="#addFirst">addFirst()</a>
+    <a href="#addLast">addLast()</a>
+    <a href="#removeFirst">removeFirst()</a>
+    <a href="#display">display()</a>
+    <a href="#main">main()</a>
+    <a href="#output">Output</a>
+  </nav>
+<div>
+    <pre>
+        <h1 id="Top">LINKED LIST IMPLEMENTATION</h1>
+    <p class="program">class SinglyLinkedList1 {</p>
+    // Node class
+    <p class="program">
+        private static class Node {
+        String data;
+        Node next;
+
+        Node(String data) {
+            this.data = data;
+            this.next = null;
+        }
+    }
+</p>
+    <h3>Singly Linked List variables</h3>
+    <p class="program">private Node head; </p> // points to the first node
+    <p class="program">private Node tail; </p> // points to the last node
+    <p class="program">private int size;  </p> // tracks number of nodes
+
+    <h3>Constructor</h3>
+    <p class="program">public SinglyLinkedList1() {
+        head = null;
+        tail = null;
+        size = 0;</p>
+    }
+
+      <h2 id="addfirst class="operation" id="addFirst">To insert an element at the head (beginning) of the list:</h2>
+      
+//    Create a new node containing the new element.
+//    Set its next reference to the current head node.
+//    Reassign the head to point to this new node.
+//    Increase the list size by one.
+
+    // Add an element at the beginning of the list
+   <p class="program"  >
+
+    public void addFirst(String data) {
+        Node newest = new Node(data);
+        newest.next = head; // link new node to old head
+        head = newest;      // update head to new node
+        if (tail == null)   // if list was empty
+            tail = newest;
+        size++;
+    }
+      <a href="https://media.geeksforgeeks.org/wp-content/uploads/20240726182404/Insertion-at-the-Beginning-of-Singly-Linked-List.webp"><h2>  Link</h2> </a>
+   </p>
+       <h2 class="operation" id="addLast">To insert element at Last Steps (Algorithm addLast(e))</h2>
+//    Create a new node containing the element e.
+//    Set its next reference to null (it will become the last node).
+//    Set the current tail’s next to this new node (link old tail → new node).
+//    Update tail to point to this new node.
+//    Increment size by one.
+<p class="program">
+    public void addLast(String data) {
+        Node newest = new Node(data);
+        if (head == null) { // if list is empty
+            head = newest;
+            tail = newest;
+        } else {
+            tail.next = newest;
+            tail = newest;
+        }
+        size++;
+    }
+    <a href="https://media.geeksforgeeks.org/wp-content/uploads/20240726183551/Insertion-at-the-End-of-Singly-Linked-List.webp"><h2>  Link</h2></a>
+
+
+</p>
+     <h2 class="operation" id="removeFirst">Tod Delete Element at first -Removing from the Head (Front)</h2>
+//    Move the head pointer to the next node (head = head.next)
+//    Decrease the list’s size count (size--)
+//    Remove the first element
+<p class="program">
+    public String removeFirst() {
+        if (head == null) {
+            System.out.println("List is empty.");
+            return null;
+        }
+
+        String removedElement = head.data;
+        head = head.next;
+        size--;
+
+        if (head == null)
+            tail = null;
+
+        return removedElement;
+    }
+</p>
+
+    <h2 class="operation" id="display">Display the list</h2>
+    <p class="program">
+    public void display() {
+        Node current = head;
+        while (current != null) {
+            System.out.print(current.data + " -> ");
+            current = current.next;
+        }
+        System.out.println("null");
+    }</p>
+
+    <h2 class="operation" id="main"> Main method to test</h2>
+    <p class="program">
+    public static void main(String[] args) {
+        SinglyLinkedList1 list = new SinglyLinkedList1();
+
+        list.addFirst("CHENNAI");
+        list.display();
+        list.addFirst("TRICHY");
+        list.display();
+        list.addFirst("MADURAI");
+        list.display();
+        list.addLast("TIRUNELVELI");
+        list.display();
+        list.addFirst("TUTICORIN");
+        list.removeFirst();
+        list.display();
+        
+        System.out.println("Removed: " + list.removeFirst());
+        list.display();
+     }
+}</p>
+
+<h2 class="operation" id="output"> OUTPUT</h2>
+<h2>
+CHENNAI -> null
+TRICHY -> CHENNAI -> null
+MADURAI -> TRICHY -> CHENNAI -> null
+MADURAI -> TRICHY -> CHENNAI -> TIRUNELVELI -> null
+MADURAI -> TRICHY -> CHENNAI -> TIRUNELVELI -> null
+Removed: MADURAI
+TRICHY -> CHENNAI -> TIRUNELVELI -> null</h2>
+
+</pre>
+
+    </div>
+</body>
+</html>
